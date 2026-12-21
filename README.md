@@ -1,48 +1,49 @@
-# Modal COBALT8 / COBALT8M Web MIDI Editor (5-Pin DIN)
+2027 Anime Quest Calendar
 
-A lightweight, single-file browser-based MIDI controller and sound design editor for the **Modal COBALT8** and **COBALT8M** synthesizers. Built with the Web MIDI API, it allows real-time parameter editing over a standard **5-pin MIDI DIN** connection without needing to install official desktop software.
+A single-file, anime-inspired gamified calendar and goal tracker built with pure HTML, CSS, and JavaScript. Check off quests across 2027 to earn XP, level up, maintain streaks, unlock trophies, and trigger celebratory burst animations, comic popups, mascot reactions, and synthesized audio chimes.
 
+✨ Features
+Accurate 2027 Calendar Grid: Browse all 12 months of 2027, jump to a specific date, and see visual indicators for days with scheduled quests or completions.
+Gamified Goal Tracking: Add, edit, toggle, and delete daily quests with XP values and categories/difficulty tiers.
+Reward Animations: Checking off a quest triggers sakura/star particle bursts, comic-style callouts (e.g., SUGOI!, CRITICAL HIT!), and celebratory UI feedback.
+Interactive Chibi Mascot: An SVG mascot that reacts to your progress, streaks, and level-ups.
+Web Audio Chimes: Built-in synthesized sparkle/reward sound effects (no external audio assets required; can be muted).
+Progression & Trophies: Track total XP, current level, daily/active streaks, and milestone trophies.
+Zero-Backend Persistence: Automatically saves quests, XP, streaks, and trophies in localStorage.
+🚀 Quick Start
+Download or clone the repository containing index.html.
+Double-click index.html to open it in any modern browser (Chrome, Firefox, Edge, Safari).
+Select a day in 2027 (such as Jan 1, 2027), add or check off a quest, and watch the rewards play.
 
-## Demo
+Optional local server (if you prefer serving over HTTP):
 
-- https://youtu.be/5uFwRjXqOA4
+npx serve .
+# or
+python3 -m http.server 8080
+📁 Project Structure
+.
+Copy path
+index.html
+ Self-contained app (markup, styles, SVG mascot, audio, state logic)
+Copy path
+README.md
+ Project documentation
+Copy path
+💾 Data & Privacy
 
-## Features
-- **Zero-Install Single-File App:** Runs directly in the browser (`index.html`) with no build tools or external dependencies.
-- **5-Pin MIDI DIN Workflow:** Designed to communicate through any class-compliant USB-to-MIDI DIN interface.
-- **Comprehensive CC Control:** Covers Oscillators, Algorithms, Filter, Envelopes (FEG/AEG/MEG), LFOs 1–3, FX, Arpeggiator/Sequencer controls, and the 8-slot Modulation Matrix.
-- **Secondary & Shift Parameters:** Direct access to CC-mapped Shift functions (LFO MIDI Sync/Modes, Delay Sync, Filter/EG types, Seq/Arp toggles).
+All user data is stored locally in your browser via localStorage. Nothing is sent to an external server.
 
-## Requirements & Browser Compatibility
-- **Hardware:**
-  - Modal COBALT8 or COBALT8M
-  - Class-compliant USB-to-5-Pin-DIN MIDI interface (or audio interface with 5-pin MIDI ports)
-  - Standard 5-pin MIDI DIN cable
-- **Supported Browsers:**
-  - **Desktop (Windows, macOS, Linux, ChromeOS):** Google Chrome, Microsoft Edge, Brave, Opera
-  - **Mobile:** Chrome on Android (via USB OTG adapter)
-  - *Note: iOS and iPadOS browsers do not natively support the Web MIDI API.*
+Backup / Reset: Clearing browser site data (or running localStorage.clear() in DevTools) resets your quests, XP, streaks, and trophies.
+🛠️ Tech Stack
+HTML5 & CSS3 (animations, responsive grid layout, anime UI styling)
+Vanilla JavaScript (2027 calendar math, state management, particle/burst effects)
+SVG (chibi mascot and icons)
+Web Audio API (procedural reward chimes)
+🗺️ Roadmap Ideas
+[ ] Export/import JSON backups for quests and progress
+[ ] Recurring quest templates (daily, weekdays, weekly)
+[ ] Theme switcher (Sakura Day, Midnight Neon, Pastel Shrine)
+[ ] Keyboard shortcuts for quick quest entry and month navigation
+📄 License
 
-## Setup & Usage
-
-### 1. Host or Serve Over HTTPS / Localhost
-Browsers block the Web MIDI API if you open `index.html` directly as a local file (`file://`). Use one of the following methods:
-- **GitHub Pages (Recommended):**
-  1. Go to your repository's **Settings → Pages**.
-  2. Under **Build and deployment**, select the `main` branch and click **Save**.
-  3. Open the generated `https://<your-username>.github.io/<repo-name>/` URL in Chrome.
-- **Local Development Server:**
-  Run a quick local server in the project folder (e.g., `python3 -m http.server 8000` or VS Code Live Server) and open `http://localhost:8000`.
-
-### 2. Hardware & Synth Configuration
-1. Connect your USB-to-MIDI interface's **MIDI Out** to the COBALT8M's **MIDI In** (5-pin DIN).
-2. On the COBALT8M, verify your MIDI settings under **Settings → MIDI**:
-   - **Channel:** Match the channel selected in the web app (or enable **Omni**).
-   - **DIN In:** Ensure CC messages are not filtered out.
-3. Open the web app, allow **MIDI devices** when prompted by Chrome, and select your MIDI interface from the output dropdown.
-
-## Firmware Updates Note
-This editor uses standard MIDI CC messages for sound design and performance control. **Firmware updates** for the COBALT8/8M still require a direct USB connection and the official **MODALapp**.
-
-## License
-MIT License — feel free to fork, modify, and adapt for your own studio setup.
+MIT License — feel free to fork, customize, and share.
